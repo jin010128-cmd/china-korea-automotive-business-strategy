@@ -9,7 +9,7 @@ from analyze import facts, loss_bridge, loss_offset_units, r, scenario
 class TestData(unittest.TestCase):
     def test_every_row_has_a_known_source(self):
         ids = set(r('sources.csv').source_id)
-        for n in ('facts', 'models', 'competitors', 'launch_curves', 'ioniqv_flow'):
+        for n in ('facts', 'models', 'competitors', 'trims', 'launch_curves', 'ioniqv_flow'):
             for s in r(f'{n}.csv').source_id:
                 self.assertTrue(set(s.split(';')) <= ids, (n, s))
 
@@ -51,12 +51,29 @@ class TestDefinitions(unittest.TestCase):
         self.assertIn('PHEV', self.d.note['mkt_nev'])
         self.assertEqual(set(r('models.csv').type), {'내연기관', '순수전기'})
 
-    def test_unverified_financials_are_marked(self):
+    def test_all_financials_come_from_filings(self):
         grade = r('sources.csv').set_index('source_id').grade
         q = self.d[self.d.unit == '십억원']
         for k, z in q.iterrows():
-            if grade[z.source_id] != 'A':
-                self.assertEqual(z.note, '원 공시 대조 전', k)
+            self.assertTrue(all(grade[s] == 'A' for s in z.source_id.split(';')), k)
+
+    def test_revenue_split_adds_up_and_is_plausible(self):
+        s, p = (pd.read_csv(ROOT / f'outputs/{n}.csv').set_index('period') for n in ('revenue_split', 'pnl'))
+        for y in (2025, 2026):
+            self.assertTrue(((s[f'buy_{y}'] + s[f'other_{y}'] - p[f'rev_{y}']).abs() < 1e-6).all())
+        # 금액으로 본 현대차 매입 비중과 대수로 본 중국 밖 판매 비중이 비슷해야 내수·수출로 해석할 수 있다
+        self.assertAlmostEqual(s.buy_share_2026['상반기'], 1 - self.f['h1_domestic'] / self.f['h1_units'], delta=.03)
+
+    def test_reported_volumes_support_the_split(self):
+        # 별도 보도의 상반기 대수: 수출은 늘고 내수는 줄었다. 매입액과 나머지 매출의 방향과 같아야 한다
+        self.assertGreater(self.f['h1_exp'], self.f['h1_exp_prev'])
+        self.assertGreater(self.f['buy_h1'], self.f['buy_h1_prev'])
+        self.assertAlmostEqual(self.f['h1_domestic'] / self.f['h1_dom_prev'] - 1, -.22, delta=.01)
+
+    def test_trims_are_compared_within_the_same_role(self):
+        t = r('trims.csv')
+        self.assertTrue((t.groupby('role').model.nunique() == 3).all())
+        self.assertTrue((t.street_price <= t.list_price).all())
 
     def test_wholesale_and_retail_are_never_added(self):
         w = r('ioniqv_flow.csv')
@@ -83,6 +100,9 @@ class TestAnalysis(unittest.TestCase):
     def test_quarter_is_difference_of_cumulative(self):
         p = pd.read_csv(ROOT / 'outputs/pnl.csv').set_index('period')
         self.assertAlmostEqual(p.rev_2026['상반기'] + p.rev_2026['3분기(차감)'], p.rev_2026['1~9월'])
+
+    def test_domestic_effects_add_up(self):
+        self.assertAlmostEqual(self.k['dom_volume_effect'] + self.k['dom_price_effect'], -self.k['other_drop'])
 
     def test_scenario(self):
         self.assertEqual(scenario(100, -.5, 50), 1200)
