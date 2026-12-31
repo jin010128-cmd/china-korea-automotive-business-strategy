@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from analyze import breakeven, facts, loss_bridge, r, scenario
+from analyze import facts, loss_bridge, loss_offset_units, r, scenario
 
 
 class TestData(unittest.TestCase):
@@ -24,6 +24,46 @@ class TestData(unittest.TestCase):
                 self.assertEqual((z.units_2026_11, z.price_mid), (m.units[z.model], m.price_mid[z.model]))
 
 
+class TestDefinitions(unittest.TestCase):
+    """합계가 맞는지가 아니라 정의가 다른 수치를 섞지 않았는지 확인한다."""
+    def setUp(self):
+        self.d = r('facts.csv').set_index('key')
+        self.f = facts()
+
+    def test_profit_inputs_share_unit_and_entity(self):
+        for p in ('h1', '9m'):
+            q = self.d.loc[[f'{a}_{p}{b}' for a in ('rev', 'loss') for b in ('', '_prev')]]
+            self.assertEqual(set(q.unit), {'십억원'})
+            self.assertTrue(q.scope.str.startswith('베이징현대').all())
+
+    def test_reported_growth_matches_filings(self):
+        for a, b in (('rev_9m', .001), ('rev_h1', .001), ('loss_h1', .002)):      # 보도의 증감률과 원 공시 금액을 대조
+            self.assertAlmostEqual(self.f[a] / self.f[a + '_prev'] - 1, self.f[a + '_yoy'], delta=b)
+
+    def test_target_split_adds_up(self):
+        self.assertEqual(self.f['target_dom_2030'] + self.f['target_exp_2030'], self.f['target_2030'])
+
+    def test_production_target_is_not_a_sales_target(self):
+        self.assertIn('생산', self.d.scope['ioniqv_target'])
+        self.assertNotIn('ioniqv_target', (ROOT / 'src/analyze.py').read_text(encoding='utf-8'))
+
+    def test_bev_and_nev_are_separate(self):
+        self.assertIn('PHEV', self.d.note['mkt_nev'])
+        self.assertEqual(set(r('models.csv').type), {'내연기관', '순수전기'})
+
+    def test_unverified_financials_are_marked(self):
+        grade = r('sources.csv').set_index('source_id').grade
+        q = self.d[self.d.unit == '십억원']
+        for k, z in q.iterrows():
+            if grade[z.source_id] != 'A':
+                self.assertEqual(z.note, '원 공시 대조 전', k)
+
+    def test_wholesale_and_retail_are_never_added(self):
+        w = r('ioniqv_flow.csv')
+        g = pd.read_csv(ROOT / 'outputs/ioniqv_gap.csv')
+        self.assertEqual(list(g.gap), list((w.wholesale - w.retail).cumsum()))
+
+
 class TestAnalysis(unittest.TestCase):
     def setUp(self):
         self.f = facts()
@@ -33,8 +73,8 @@ class TestAnalysis(unittest.TestCase):
         b = loss_bridge(self.f)
         self.assertAlmostEqual(b['da_increase'] + b['pre_da_drop'], b['loss_increase'])
 
-    def test_breakeven_removes_the_loss(self):
-        self.assertAlmostEqual((breakeven(271.9, 118164, 2) - 118164) * 2 / 1000, 271.9)
+    def test_offset_units_cover_the_loss(self):
+        self.assertAlmostEqual((loss_offset_units(271.9, 118164, 2) - 118164) * 2 / 1000, 271.9)
 
     def test_revenue_per_unit_supports_export_inclusive_scope(self):
         self.assertLess(abs(self.k['rev_unit_9m'] / self.k['rev_unit_h1'] - 1), .1)
@@ -42,7 +82,7 @@ class TestAnalysis(unittest.TestCase):
 
     def test_quarter_is_difference_of_cumulative(self):
         p = pd.read_csv(ROOT / 'outputs/pnl.csv').set_index('period')
-        self.assertAlmostEqual(p.rev_2026['상반기'] + p.rev_2026['3분기(역산)'], p.rev_2026['1~9월'])
+        self.assertAlmostEqual(p.rev_2026['상반기'] + p.rev_2026['3분기(차감)'], p.rev_2026['1~9월'])
 
     def test_scenario(self):
         self.assertEqual(scenario(100, -.5, 50), 1200)
