@@ -1,0 +1,22 @@
+{
+  "source_id": "S27",
+  "receipt": "20261116001437",
+  "checked": "2027-01-01",
+  "matched": 6,
+  "raw_unit": "KRW million",
+  "project_unit": "KRW billion, one decimal",
+  "current_ratio_2025": 0.5085256841434489,
+  "current_ratio_2026": 0.5216309823763524,
+  "working_capital_2025_mkrw": -2221228,
+  "working_capital_2026_mkrw": -1752580,
+  "net_cash_proxy_2025_mkrw": -287731,
+  "net_cash_proxy_2026_mkrw": 41156,
+  "parent_open_mkrw": 295042,
+  "parent_equity_income_mkrw": -134475,
+  "parent_other_mkrw": 4060,
+  "parent_close_mkrw": 164627,
+  "jv_loss_mkrw": -271872,
+  "net_assets_mkrw": 376840,
+  "share_math_mkrw": -135936,
+  "difference_mkrw": 1461
+}

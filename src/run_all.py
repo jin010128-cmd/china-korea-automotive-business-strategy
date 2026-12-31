@@ -2,6 +2,6 @@
 import subprocess
 import sys
 from pathlib import Path
-for s in ('analyze', 'report'):
+for s in ('filing_audit', 'analyze', 'report'):
     subprocess.run([sys.executable, str(Path(__file__).with_name(f'{s}.py'))], check=True, stdout=subprocess.DEVNULL)
 print('완료: outputs/, docs/index.html')

@@ -1,0 +1,26 @@
+test_loss_bridge_adds_up (test_analysis.TestAnalysis.test_loss_bridge_adds_up) ... ok
+test_offset_units_cover_the_loss (test_analysis.TestAnalysis.test_offset_units_cover_the_loss) ... ok
+test_quarter_is_difference_of_cumulative (test_analysis.TestAnalysis.test_quarter_is_difference_of_cumulative) ... ok
+test_report_citations_resolve (test_analysis.TestAnalysis.test_report_citations_resolve) ... ok
+test_revenue_per_unit_supports_export_inclusive_scope (test_analysis.TestAnalysis.test_revenue_per_unit_supports_export_inclusive_scope) ... ok
+test_scenario (test_analysis.TestAnalysis.test_scenario) ... ok
+test_competitor_values_match_model_table (test_analysis.TestData.test_competitor_values_match_model_table) ... ok
+test_every_row_has_a_known_source (test_analysis.TestData.test_every_row_has_a_known_source) ... ok
+test_model_sums_match_published_totals (test_analysis.TestData.test_model_sums_match_published_totals) ... ok
+test_bev_and_nev_are_separate (test_analysis.TestDefinitions.test_bev_and_nev_are_separate) ... ok
+test_production_target_is_not_a_sales_target (test_analysis.TestDefinitions.test_production_target_is_not_a_sales_target) ... ok
+test_profit_inputs_share_unit_and_entity (test_analysis.TestDefinitions.test_profit_inputs_share_unit_and_entity) ... ok
+test_reported_growth_matches_filings (test_analysis.TestDefinitions.test_reported_growth_matches_filings) ... ok
+test_target_split_adds_up (test_analysis.TestDefinitions.test_target_split_adds_up) ... ok
+test_unverified_financials_are_marked (test_analysis.TestDefinitions.test_unverified_financials_are_marked) ... ok
+test_wholesale_and_retail_are_never_added (test_analysis.TestDefinitions.test_wholesale_and_retail_are_never_added) ... ok
+test_filing_cited_in_report (test_filing_audit.FilingAudit.test_filing_cited_in_report) ... ok
+test_filing_values_have_known_source (test_filing_audit.FilingAudit.test_filing_values_have_known_source) ... ok
+test_liquidity_not_same_as_net_financial_debt (test_filing_audit.FilingAudit.test_liquidity_not_same_as_net_financial_debt) ... ok
+test_parent_rollforward_and_source_adjustment (test_filing_audit.FilingAudit.test_parent_rollforward_and_source_adjustment) ... ok
+test_reported_inputs_reconcile_signed_units (test_filing_audit.FilingAudit.test_reported_inputs_reconcile_signed_units) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.101s
+
+OK

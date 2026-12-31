@@ -1,0 +1,7 @@
+﻿key,raw_signed_mkrw,normalized_bn_krw,rounded_bn_krw,project_bn_krw,match,source_id
+rev_9m,2471236,2471.236,2471.2,2471.2,True,S27
+loss_9m,-271872,271.872,271.9,271.9,True,S27
+da_9m,282994,282.994,283.0,283.0,True,S27
+rev_9m_prev,3097785,3097.785,3097.8,3097.8,True,S27
+loss_9m_prev,-187288,187.288,187.3,187.3,True,S27
+da_9m_prev,253867,253.867,253.9,253.9,True,S27

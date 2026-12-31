@@ -1,0 +1,29 @@
+key,period,value_mkrw,scope,section,source_id
+rev_9m,2026-01~09,2471236,BHMC 100% cumulative,13(3),S27
+loss_9m,2026-01~09,-271872,BHMC 100% continuing operations,13(3),S27
+da_9m,2026-01~09,282994,BHMC 100% cumulative,13(4),S27
+rev_9m_prev,2025-01~09,3097785,BHMC 100% cumulative,13(3),S27
+loss_9m_prev,2025-01~09,-187288,BHMC 100% continuing operations,13(3),S27
+da_9m_prev,2025-01~09,253867,BHMC 100% cumulative,13(4),S27
+current_assets_2026,2026-09-30,1911077,BHMC 100% closing balance,13(3),S27
+noncurrent_assets_2026,2026-09-30,2394994,BHMC 100% closing balance,13(3),S27
+current_liabilities_2026,2026-09-30,3663657,BHMC 100% closing balance,13(3),S27
+noncurrent_liabilities_2026,2026-09-30,265574,BHMC 100% closing balance,13(3),S27
+cash_2026,2026-09-30,1165696,BHMC 100% cash and cash equivalents,13(4),S27
+current_fin_debt_2026,2026-09-30,1033410,BHMC 100% current financial liabilities,13(4),S27
+noncurrent_fin_debt_2026,2026-09-30,91130,BHMC 100% noncurrent financial liabilities,13(4),S27
+current_assets_2025,2025-09-30,2298292,BHMC 100% closing balance,13(3),S27
+noncurrent_assets_2025,2025-09-30,2421774,BHMC 100% closing balance,13(3),S27
+current_liabilities_2025,2025-09-30,4519520,BHMC 100% closing balance,13(3),S27
+noncurrent_liabilities_2025,2025-09-30,215098,BHMC 100% closing balance,13(3),S27
+cash_2025,2025-09-30,636356,BHMC 100% cash and cash equivalents,13(4),S27
+current_fin_debt_2025,2025-09-30,920287,BHMC 100% current financial liabilities,13(4),S27
+noncurrent_fin_debt_2025,2025-09-30,3800,BHMC 100% noncurrent financial liabilities,13(4),S27
+parent_open,2025-12-31,295042,HMC consolidated equity-method investment carrying amount,13(2),S27
+parent_acquisition,2026-01~09,0,HMC consolidated equity-method investment movement,13(2),S27
+parent_equity_income,2026-01~09,-134475,HMC consolidated equity-method result,13(2),S27
+parent_dividend_movement,2026-01~09,0,HMC consolidated equity-method investment movement,13(2),S27
+parent_other_movement,2026-01~09,4060,HMC consolidated equity-method investment movement,13(2),S27
+parent_close,2026-09-30,164627,HMC consolidated equity-method investment carrying amount,13(2),S27
+parent_share_net_assets,2026-09-30,188420,HMC share of joint venture net assets,13(5),S27
+parent_unrealized_other,2026-09-30,-23793,HMC carrying amount adjustment,13(5),S27
