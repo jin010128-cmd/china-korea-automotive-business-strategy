@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 비밀 정보
+.env
+*api_key*
+
+# 운영체제와 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
