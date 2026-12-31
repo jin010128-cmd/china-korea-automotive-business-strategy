@@ -2,7 +2,7 @@
 
 현대차가 중국에서 판매, 제품 경쟁력, 수익성을 어떤 순서로 개선해야 하는지 공개 자료로 분석한 개인 연구다. 베이징현대가 주 사례이고 위에다기아는 비교 사례다.
 
-**[보고서 보기](https://jin010128-cmd.github.io/china-korea-automotive-business-strategy/)**
+**[보고서 보기](https://jin010128-cmd.github.io/china-korea-automotive-business-strategy/)** · [학습 노트(중국어)](docs/study_guide.md)
 
 ## 2027-01-01 업데이트: 원 공시 검증과 자금 여력
 
